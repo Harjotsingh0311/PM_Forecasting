@@ -21,6 +21,7 @@ dependencies = [
 dev = ["pytest>=8.3", "ruff>=0.8"]
 boosting = ["lightgbm>=4.5"]
 foundation = ["chronos-forecasting>=2.3,<3"]
+dashboard = ["streamlit>=1.51", "altair>=5.5"]
 
 [project.scripts]
 pm-forecast = "pm_forecasting.cli:main"

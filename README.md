@@ -4,27 +4,49 @@ An end-to-end, leak-aware hourly air-pollution forecasting study across 21 monit
 
 The project is complete and reproducible on a 6 GB NVIDIA RTX 3050. It includes data auditing, preprocessing, chronological splits, 12 forecasting families, 14 core neural runs, 24 controlled cross-value runs, two-seed ablations, significance tests, diagnostics, and interview-ready explanations of every design choice.
 
+## Interactive AERION dashboard
+
+The repository includes a polished Streamlit command center built directly on the cached experiment artifacts—no retraining or inference is required to explore it.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
+```
+
+Then open `http://localhost:8501`. In VS Code, the same command is available from **Tasks: Run Task → PM: launch dashboard**.
+
+The dashboard contains six interactive workspaces:
+
+- **Mission Control:** headline results, horizon-aware model comparison, and the accuracy/latency frontier.
+- **Model Arena:** filterable metric heatmaps, custom head-to-head comparisons, leaderboard tables, and bias fingerprints.
+- **Cross-Pollutant Lab:** CPGE ablation intervals, controlled input-value tests, gate/exchange-share internals, physical violations, and fine/total ratio behavior.
+- **Station Observatory:** all 21 station rankings, site-specific horizon decay, monthly drift, and weather-conditioned directional tests.
+- **Forecast Theater:** replay any cached 24-hour forecast by station, date, issue time, pollutant, and model.
+- **Project Story:** the architecture, leakage firewall, reproducibility contract, downloadable reports, and interview-answer practice.
+
+For a fresh environment, install the dashboard extra with `pip install -e ".[dashboard]"`. The dashboard expects the generated `outputs/` and `data/processed/` artifacts; on this machine they are already complete.
+
 ![RMSE by forecast horizon](docs/figures/rmse_by_horizon.png)
 
 ## Table of contents
 
-1. [Thirty-second project explanation](#thirty-second-project-explanation)
-2. [Problem and research questions](#problem-and-research-questions)
-3. [Dataset and audit findings](#dataset-and-audit-findings)
-4. [Forecasting protocol and chronological splits](#forecasting-protocol-and-chronological-splits)
-5. [Leak-free preprocessing](#leak-free-preprocessing)
-6. [Models](#models)
-7. [Cross-pollutant architecture](#cross-pollutant-architecture)
-8. [Loss, optimization, and hardware](#loss-optimization-and-hardware)
-9. [Evaluation and statistical testing](#evaluation-and-statistical-testing)
-10. [Results](#results)
-11. [Cross-pollutant findings](#cross-pollutant-findings)
-12. [Reproduce the project](#reproduce-the-project)
-13. [Repository and output guide](#repository-and-output-guide)
-14. [Interview preparation](#interview-preparation)
-15. [Limitations and next steps](#limitations-and-next-steps)
-16. [Reproducibility status](#reproducibility-status)
-17. [References](#references)
+1. [Interactive AERION dashboard](#interactive-aerion-dashboard)
+2. [Thirty-second project explanation](#thirty-second-project-explanation)
+3. [Problem and research questions](#problem-and-research-questions)
+4. [Dataset and audit findings](#dataset-and-audit-findings)
+5. [Forecasting protocol and chronological splits](#forecasting-protocol-and-chronological-splits)
+6. [Leak-free preprocessing](#leak-free-preprocessing)
+7. [Models](#models)
+8. [Cross-pollutant architecture](#cross-pollutant-architecture)
+9. [Loss, optimization, and hardware](#loss-optimization-and-hardware)
+10. [Evaluation and statistical testing](#evaluation-and-statistical-testing)
+11. [Results](#results)
+12. [Cross-pollutant findings](#cross-pollutant-findings)
+13. [Reproduce the project](#reproduce-the-project)
+14. [Repository and output guide](#repository-and-output-guide)
+15. [Interview preparation](#interview-preparation)
+16. [Limitations and next steps](#limitations-and-next-steps)
+17. [Reproducibility status](#reproducibility-status)
+18. [References](#references)
 
 ## Thirty-second project explanation
 
@@ -461,6 +483,9 @@ Both launchers skip runs that already contain `run.json`. Do not run two copies 
 ```text
 PM_Forecasting/
 ├── configs/default.yaml          # Dates, paths, model and training settings
+├── dashboard/
+│   ├── app.py                    # Six-view interactive Streamlit application
+│   └── theme.css                 # Responsive AERION visual system
 ├── data/raw/                     # User-supplied station CSVs
 ├── data/processed/               # Generated tensor cache and metadata
 ├── docs/figures/                 # GitHub-visible final figures
@@ -600,6 +625,7 @@ Recommended next experiments are rolling-origin backtests across seasons, probab
 - CPGE gate and actual exchange-share diagnostics by month/hour: complete
 - Parameter count, training-time, and inference-speed benchmark: complete
 - Consolidated proposal report with five result tables and final figures: complete
+- Interactive six-view Streamlit dashboard and cached-forecast explorer: complete
 - Automated tests: **15 passed**
 - GitHub-visible diagnostics and this interview guide: complete
 
